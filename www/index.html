@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- CHANGE TO v8.10.0 to match your code syntax -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-analytics.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriAI - Food Nutrition Expert System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="css/index.css">
+    
+    <!-- Remove the empty style tag below -->
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Nutri<span class="ai-text">AI</span></h1>
+                </div>
+                <p class="subtitle">Intelligent Food Nutrition Advisory System</p>
+            </div>
+            <div class="user-info">
+                <div class="user-badge">
+                    <i class="fas fa-user-md"></i>
+                    <span>Nutrition Expert</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="profile-card">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Welcome, User</h3>
+                    <p class="profile-status">Healthy Eating Mode</p>
+                </div>
+
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-search"></i>
+                        <span>Meal Analysis</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Nutrition Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-database"></i>
+                        <span>Food Database</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Advisor</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+
+                <div class="quick-stats">
+                    <h4><i class="fas fa-chart-line"></i> Daily Goals</h4>
+                    <div class="stat-item">
+                        <span>Calories</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%"></div>
+                        </div>
+                        <span class="stat-value">65%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Protein</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 45%"></div>
+                        </div>
+                        <span class="stat-value">45%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Fiber</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%"></div>
+                        </div>
+                        <span class="stat-value">70%</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Profile Section -->
+                <section class="profile-section">
+                    <h2><i class="fas fa-user-cog"></i> User Profile</h2>
+                    <div class="profile-grid">
+                        <div class="input-group">
+                            <label for="age"><i class="fas fa-birthday-cake"></i> Age</label>
+                            <input type="number" id="age" value="30" min="1" max="120">
+                        </div>
+                        <div class="input-group">
+                            <label for="weight"><i class="fas fa-weight"></i> Weight (kg)</label>
+                            <input type="number" id="weight" value="70" min="1" max="300">
+                        </div>
+                        <div class="input-group">
+                            <label for="height"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                            <input type="number" id="height" value="175" min="50" max="250">
+                        </div>
+                        <div class="input-group">
+                            <label for="activity"><i class="fas fa-running"></i> Activity Level</label>
+                            <select id="activity">
+                                <option value="sedentary">Sedentary</option>
+                                <option value="light">Lightly Active</option>
+                                <option value="moderate" selected>Moderately Active</option>
+                                <option value="active">Very Active</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="goal"><i class="fas fa-bullseye"></i> Health Goal</label>
+                            <select id="goal">
+                                <option value="weight_loss">Weight Loss</option>
+                                <option value="maintain" selected>Maintain Weight</option>
+                                <option value="muscle_gain">Muscle Gain</option>
+                                <option value="health">Improve Health</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="diet"><i class="fas fa-leaf"></i> Diet Type</label>
+                            <select id="diet">
+                                <option value="balanced" selected>Balanced</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="keto">Keto</option>
+                                <option value="low_carb">Low Carb</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Food Selection Section -->
+                <section class="food-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-utensils"></i> Select Your Foods</h2>
+                        <div class="search-container">
+                            <input type="text" id="foodSearch" placeholder="Search for foods...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="food-categories">
+                        <button class="cat-btn active" data-category="all">All Foods</button>
+                        <button class="cat-btn" data-category="fruit">Fruits</button>
+                        <button class="cat-btn" data-category="vegetable">Vegetables</button>
+                        <button class="cat-btn" data-category="protein">Protein</button>
+                        <button class="cat-btn" data-category="grain">Grains</button>
+                        <button class="cat-btn" data-category="dairy">Dairy</button>
+                    </div>
+
+                    <div class="food-grid" id="foodGrid">
+                        <!-- Foods will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Selected Foods Section -->
+                <section class="selected-foods-section">
+                    <h2><i class="fas fa-list"></i> Your Meal</h2>
+                    <div class="selected-foods-container">
+                        <div id="selectedFoodsList" class="selected-foods-list">
+                            <div class="empty-state">
+                                <i class="fas fa-utensils"></i>
+                                <p>No foods selected yet. Add foods from above to begin analysis.</p>
+                            </div>
+                        </div>
+                        <div class="selected-actions">
+                            <button id="clearAllBtn" class="btn-secondary">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                            <button id="analyzeBtn" class="btn-primary">
+                                <i class="fas fa-brain"></i> Analyze with AI Expert
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section" id="resultsSection" style="display: none;">
+                    <h2><i class="fas fa-chart-pie"></i> Analysis Results</h2>
+                    
+                    <div class="results-header">
+                        <div class="nutrition-score">
+                            <div class="score-circle">
+                                <svg width="120" height="120">
+                                    <circle cx="60" cy="60" r="54" class="score-bg"></circle>
+                                    <circle cx="60" cy="60" r="54" class="score-progress" id="scoreProgress"></circle>
+                                    <text x="60" y="65" text-anchor="middle" class="score-text" id="scoreText">0</text>
+                                </svg>
+                            </div>
+                            <div class="score-info">
+                                <h3>Nutrition Score</h3>
+                                <p id="scoreDescription">Add foods and analyze to get your score</p>
+                                <div class="score-category" id="scoreCategory">N/A</div>
+                            </div>
+                        </div>
+                        
+                        <div class="meal-summary">
+                            <h3><i class="fas fa-info-circle"></i> Meal Summary</h3>
+                            <div class="summary-grid" id="mealSummary">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-breakdown">
+                        <h3><i class="fas fa-chart-bar"></i> Nutrient Breakdown</h3>
+                        <div class="nutrient-grid" id="nutrientGrid">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="expert-recommendations">
+                        <h3><i class="fas fa-robot"></i> Expert System Recommendations</h3>
+                        <div id="recommendationsList" class="recommendations-container">
+                            <div class="empty-state">
+                                <i class="fas fa-comments"></i>
+                                <p>Run analysis to see expert recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>NutriAI Expert System</span>
+                </div>
+                <div class="footer-info">
+                    <p>This AI-powered system provides nutritional guidance based on expert rules and medical knowledge.</p>
+                    <p class="disclaimer">For educational purposes only. Consult a healthcare professional for medical advice.</p>
+                </div>
+                <div class="footer-stats">
+                    <div class="stat">
+                        <i class="fas fa-database"></i>
+                        <span>500+ Foods</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Expert Rules</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Real-time Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Link to external JS file -->
+    <script src="js/index.js"></script>
+</body>
+</html>
